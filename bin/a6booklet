@@ -9,23 +9,87 @@
 require __DIR__ . '/../vendor/autoload.php';
 
 use Dionysopoulos\A6Booklet\Converter;
+use Joomla\Language\Language;
+use Joomla\Language\Parser\IniParser;
+use Joomla\Language\ParserRegistry;
+use Joomla\Language\Text;
 use Silly\Application;
 use Symfony\Component\Console\Output\OutputInterface;
+
+$parserRegistry = new ParserRegistry();
+$parserRegistry->add(new IniParser());
+
+$langInstance = new class($parserRegistry, __DIR__, 'en-GB') extends Language {
+	public function loadFile(string $filename, string $extension = 'joomla'): bool
+	{
+		return $this->loadLanguage($filename, $extension);
+	}
+};
+
+$langInstance->loadFile(__DIR__ . '/en-GB.ini');
+
+$detectLanguage = function (string $baseDir): string {
+	$detected = null;
+	foreach (['LC_ALL', 'LC_MESSAGES', 'LANG'] as $env)
+	{
+		$val = getenv($env);
+		if ($val)
+		{
+			if ($val === 'C')
+			{
+				$detected = 'en-US';
+				break;
+			}
+			$val      = explode('.', $val)[0];
+			$detected = str_replace('_', '-', $val);
+			break;
+		}
+	}
+
+	if (!$detected || $detected === 'en-GB')
+	{
+		return 'en-GB';
+	}
+
+	if (file_exists($baseDir . '/' . $detected . '.ini'))
+	{
+		return $detected;
+	}
+
+	$langPart = explode('-', $detected)[0];
+	$files    = glob($baseDir . '/' . $langPart . '-*.ini');
+
+	if (!empty($files))
+	{
+		return basename($files[0], '.ini');
+	}
+
+	return 'en-GB';
+};
+
+$detectedLang = $detectLanguage(__DIR__);
+
+if ($detectedLang !== 'en-GB')
+{
+	$langInstance->loadFile(__DIR__ . '/' . $detectedLang . '.ini', $detectedLang);
+}
+
+$text = new Text($langInstance);
 
 $app = new Application('a6booklet', '1.0.0');
 
 $app->command(
-		'a6booklet input [output]', function (string $input, ?string $output, OutputInterface $outputInterface) {
+		'a6booklet input [output]', function (string $input, ?string $output, OutputInterface $outputInterface) use ($text) {
 	try
 	{
 		$converter = new Converter();
 		$converter->createBooklet($input, $output);
 
-		$outputInterface->writeln('<info>Booklet created successfully.</info>');
+		$outputInterface->writeln('<info>' . $text->translate('COM_A6BOOKLET_SUCCESS_MESSAGE') . '</info>');
 	}
 	catch (\Exception $e)
 	{
-		$outputInterface->writeln('<error>Error: ' . $e->getMessage() . '</error>');
+		$outputInterface->writeln('<error>' . $text->sprintf('COM_A6BOOKLET_ERROR_PREFIX', $e->getMessage()) . '</error>');
 
 		return 1;
 	}
@@ -33,10 +97,10 @@ $app->command(
 	return 0;
 }
 )->descriptions(
-		'Creates a booklet-style PDF from an input PDF file containing A6 pages.',
+		$text->translate('COM_A6BOOKLET_DESCRIPTION'),
 		[
-				'input'  => 'The path to the input PDF file.',
-				'output' => 'The optional path to the output PDF file. If omitted, _A4_booklet will be appended to the input filename.',
+				'input'  => $text->translate('COM_A6BOOKLET_INPUT_DESCRIPTION'),
+				'output' => $text->translate('COM_A6BOOKLET_OUTPUT_DESCRIPTION'),
 		]
 );
 

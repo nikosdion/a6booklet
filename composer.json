@@ -21,7 +21,8 @@
         "ext-gd": "*",
         "setasign/fpdi": "^2.6",
         "tecnickcom/tcpdf": "^6.10",
-        "mnapoli/silly": "^1.9"
+        "mnapoli/silly": "^1.9",
+        "joomla/language": "^4.0"
     },
     "config": {
         "platform": {
