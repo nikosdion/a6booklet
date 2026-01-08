@@ -77,7 +77,7 @@ The project includes `humbug/box` for building a PHAR archive.
 
 ## License
 
-This project is licensed under the **GNU General Public License version 3, or later (GPL-3.0+)**. See the `composer.json` file for more details.
+This project is licensed under the **GNU General Public License version 3, or later (GPL-3.0+)**. See LICENSE.txt.
 
 ## Authors
 
