@@ -77,6 +77,7 @@ class Converter
 			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'front', 'TR'), 148.5, 0);
 			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'front', 'BL'), 0, 105);
 			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'front', 'BR'), 148.5, 105);
+			$this->drawSeparatorLines($fpdi);
 
 			// Back page of the sheet
 			$fpdi->AddPage();
@@ -84,9 +85,30 @@ class Converter
 			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'back', 'TR'), 148.5, 0);
 			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'back', 'BL'), 0, 105);
 			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'back', 'BR'), 148.5, 105);
+			$this->drawSeparatorLines($fpdi);
 		}
 
 		$fpdi->Output($outputPdf, 'F');
+	}
+
+	/**
+	 * Draws thin medium gray lines separating the A6 pages on the A4 sheet.
+	 *
+	 * @param   Fpdi  $fpdi  An instance of the FPDI class.
+	 *
+	 * @return  void
+	 * @since   1.1.0
+	 */
+	private function drawSeparatorLines(Fpdi $fpdi): void
+	{
+		$fpdi->SetDrawColor(128, 128, 128);
+		$fpdi->SetLineWidth(0.1);
+
+		// Horizontal line
+		$fpdi->Line(0, 105, 297, 105);
+
+		// Vertical line
+		$fpdi->Line(148.5, 0, 148.5, 210);
 	}
 
 	/**
