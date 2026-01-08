@@ -1,0 +1,36 @@
+{
+    "main": "bin/a6booklet",
+    "output": "a6booklet.phar",
+    "directories": ["src"],
+    "files": [
+        "composer.json"
+    ],
+    "finder": [
+        {
+            "in": "vendor",
+            "depth": "== 0",
+            "name": "autoload.php"
+        },
+        {
+            "in": [
+                "vendor/composer",
+                "vendor/mnapoli/silly",
+                "vendor/php-di/invoker",
+                "vendor/psr/container",
+                "vendor/setasign/fpdi",
+                "vendor/tecnickcom/tcpdf",
+                "vendor/symfony/console",
+                "vendor/symfony/deprecation-contracts",
+                "vendor/symfony/polyfill-ctype",
+                "vendor/symfony/polyfill-iconv",
+                "vendor/symfony/polyfill-intl-grapheme",
+                "vendor/symfony/polyfill-intl-normalizer",
+                "vendor/symfony/polyfill-mbstring",
+                "vendor/symfony/service-contracts",
+                "vendor/symfony/string"
+            ]
+        }
+    ],
+    "dump-autoload": true,
+    "stub": true
+}

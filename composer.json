@@ -20,7 +20,8 @@
         "php": "^8.3.0",
         "ext-gd": "*",
         "setasign/fpdi": "^2.6",
-        "tecnickcom/tcpdf": "^6.10"
+        "tecnickcom/tcpdf": "^6.10",
+        "mnapoli/silly": "^1.9"
     },
     "config": {
         "platform": {
@@ -38,6 +39,7 @@
         }
     },
     "require-dev": {
-        "phpunit/phpunit": "^11.0"
+        "phpunit/phpunit": "^11.0",
+        "humbug/box": "^4.6"
     }
 }

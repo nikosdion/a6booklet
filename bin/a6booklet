@@ -1,0 +1,45 @@
+#!/usr/bin/env php
+<?php
+/**
+ * @package   a6booklet
+ * @copyright Copyright (c)2026 Nicholas K. Dionysopoulos
+ * @license   GNU General Public License version 3, or later
+ */
+
+require __DIR__ . '/../vendor/autoload.php';
+
+use Dionysopoulos\A6Booklet\Converter;
+use Silly\Application;
+use Symfony\Component\Console\Output\OutputInterface;
+
+$app = new Application('a6booklet', '1.0.0');
+
+$app->command(
+		'a6booklet input [output]', function (string $input, ?string $output, OutputInterface $outputInterface) {
+	try
+	{
+		$converter = new Converter();
+		$converter->createBooklet($input, $output);
+
+		$outputInterface->writeln('<info>Booklet created successfully.</info>');
+	}
+	catch (\Exception $e)
+	{
+		$outputInterface->writeln('<error>Error: ' . $e->getMessage() . '</error>');
+
+		return 1;
+	}
+
+	return 0;
+}
+)->descriptions(
+		'Creates a booklet-style PDF from an input PDF file containing A6 pages.',
+		[
+				'input'  => 'The path to the input PDF file.',
+				'output' => 'The optional path to the output PDF file. If omitted, _A4_booklet will be appended to the input filename.',
+		]
+);
+
+$app->setDefaultCommand('a6booklet', true);
+
+$app->run();

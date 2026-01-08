@@ -32,3 +32,8 @@
 
 ### Composer
 /vendor/
+
+### Build and test artifacts
+/a6booklet.phar
+/phar_files.txt
+/test_input.pdf
