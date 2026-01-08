@@ -23,28 +23,33 @@ $text = $container['text'];
 $app = new Application('a6booklet', '1.0.0');
 
 $app->command(
-		'a6booklet input [output]', function (string $input, ?string $output, OutputInterface $outputInterface) use ($text) {
-	try
-	{
-		$converter = new Converter();
-		$converter->createBooklet($input, $output);
+		'a6booklet input [output] [-s|--sheet-separator] [-p|--page-separator]',
+		function (string $input, ?string $output, OutputInterface $outputInterface, bool $sheetSeparator, bool $pageSeparator) use ($text) {
+			try
+			{
+				$converter = new Converter();
+				$converter->createBooklet($input, $output, $sheetSeparator, $pageSeparator);
 
-		$outputInterface->writeln('<info>' . $text->translate('COM_A6BOOKLET_SUCCESS_MESSAGE') . '</info>');
-	}
-	catch (\Exception $e)
-	{
-		$outputInterface->writeln('<error>' . $text->sprintf('COM_A6BOOKLET_ERROR_PREFIX', $e->getMessage()) . '</error>');
+				$outputInterface->writeln('<info>' . $text->translate('COM_A6BOOKLET_SUCCESS_MESSAGE') . '</info>');
+			}
+			catch (\Exception $e)
+			{
+				$outputInterface->writeln(
+						'<error>' . $text->sprintf('COM_A6BOOKLET_ERROR_PREFIX', $e->getMessage()) . '</error>'
+				);
 
-		return 1;
-	}
+				return 1;
+			}
 
-	return 0;
-}
+			return 0;
+		}
 )->descriptions(
 		$text->translate('COM_A6BOOKLET_DESCRIPTION'),
 		[
 				'input'  => $text->translate('COM_A6BOOKLET_INPUT_DESCRIPTION'),
 				'output' => $text->translate('COM_A6BOOKLET_OUTPUT_DESCRIPTION'),
+				'--sheet-separator' => $text->translate('COM_A6BOOKLET_SHEET_SEPARATOR_DESCRIPTION'),
+				'--page-separator' => $text->translate('COM_A6BOOKLET_PAGE_SEPARATOR_DESCRIPTION'),
 		]
 );
 
