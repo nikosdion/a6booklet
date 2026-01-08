@@ -5,7 +5,7 @@
 - **Dependencies**: Use [Composer](https://getcomposer.org/) to manage dependencies.
     - Run `composer install` to install production dependencies.
     - Run `composer update` to update dependencies and ensure `require-dev` (like PHPUnit) are installed.
-- **Extensions**: `ext-gd` is required.
+- **Extensions**: `ext-gd` can be used if necessary.
 
 #### Testing Information
 - **Testing Framework**: [PHPUnit 11](https://phpunit.de/) is recommended for testing.
@@ -58,7 +58,6 @@
 - **Key Libraries**:
     - `setasign/fpdi`: Used for importing existing PDF documents.
     - `tecnickcom/tcpdf`: Used for generating new PDF documents.
-    - `spipu/html2pdf`: Used for HTML to PDF conversion.
 - **Structure**:
     - `src/`: Contains the source code.
     - `tests/`: Contains the test suite.
