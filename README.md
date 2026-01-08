@@ -60,21 +60,6 @@ The project uses PHPUnit 11 for testing.
 ./vendor/bin/phpunit tests
 ```
 
-### Building a PHAR
-
-The project includes `humbug/box` for building a PHAR archive.
-
-```bash
-./vendor/bin/box compile
-```
-
-## Project Structure
-
-- `bin/`: Contains the executable CLI script `a6booklet`.
-- `src/`: Contains the core logic in the `Converter` class.
-- `tests/`: Contains PHPUnit tests.
-- `vendor/`: Composer dependencies.
-
 ## License
 
 This project is licensed under the **GNU General Public License version 3, or later (GPL-3.0+)**. See LICENSE.txt.
