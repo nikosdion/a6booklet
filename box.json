@@ -7,6 +7,10 @@
     ],
     "finder": [
         {
+            "in": "bin",
+            "name": "*.ini"
+        },
+        {
             "in": "vendor",
             "depth": "== 0",
             "name": "autoload.php"
@@ -14,8 +18,11 @@
         {
             "in": [
                 "vendor/composer",
+                "vendor/joomla/language",
+                "vendor/joomla/string",
                 "vendor/mnapoli/silly",
                 "vendor/php-di/invoker",
+                "vendor/pimple/pimple",
                 "vendor/psr/container",
                 "vendor/setasign/fpdi",
                 "vendor/tecnickcom/tcpdf",

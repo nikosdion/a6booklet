@@ -22,7 +22,8 @@
         "setasign/fpdi": "^2.6",
         "tecnickcom/tcpdf": "^6.10",
         "mnapoli/silly": "^1.9",
-        "joomla/language": "^4.0"
+        "joomla/language": "^4.0",
+        "pimple/pimple": "^3.6"
     },
     "config": {
         "platform": {
