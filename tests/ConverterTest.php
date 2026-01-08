@@ -178,10 +178,10 @@ class ConverterTest extends TestCase
 		$this->assertEquals(6, $this->callGetPageNumber($converter, $N, $s, 'front', 'BL'), 'Front BL should be 6');
 		$this->assertEquals(3, $this->callGetPageNumber($converter, $N, $s, 'front', 'BR'), 'Front BR should be 3');
 
-		$this->assertEquals(2, $this->callGetPageNumber($converter, $N, $s, 'back', 'BR'), 'Back BR (behind Front TR=1) should be 2');
-		$this->assertEquals(7, $this->callGetPageNumber($converter, $N, $s, 'back', 'TR'), 'Back TR (behind Front BR=3) should be 4');
-		$this->assertEquals(4, $this->callGetPageNumber($converter, $N, $s, 'back', 'TL'), 'Back TL (behind Front BL=6) should be 5');
-		$this->assertEquals(5, $this->callGetPageNumber($converter, $N, $s, 'back', 'BL'), 'Back BL (behind Front TL=8) should be 7');
+		$this->assertEquals(2, $this->callGetPageNumber($converter, $N, $s, 'back', 'TL'), 'Back TL (behind Front TR=1) should be 2');
+		$this->assertEquals(7, $this->callGetPageNumber($converter, $N, $s, 'back', 'TR'), 'Back TR (behind Front TL=8) should be 7');
+		$this->assertEquals(4, $this->callGetPageNumber($converter, $N, $s, 'back', 'BL'), 'Back BL (behind Front TR=3) should be 4');
+		$this->assertEquals(5, $this->callGetPageNumber($converter, $N, $s, 'back', 'BR'), 'Back BR (behind Front TL=6) should be 5');
 	}
 
 	/**
