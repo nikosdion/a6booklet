@@ -37,7 +37,7 @@ class Converter
 	 * @return  void
 	 * @since   1.0.0
 	 */
-	public function createBooklet(string $inputPdf, ?string $outputPdf = null): void
+	public function createBooklet(string $inputPdf, ?string $outputPdf = null, bool $sheetSeparator = true, bool $pageSeparator = false): void
 	{
 		if ($outputPdf === null)
 		{
@@ -69,23 +69,45 @@ class Converter
 		$totalBookletPages = (int) (ceil($this->sourcePageCount / 8) * 8);
 		$sheets            = $totalBookletPages / 8;
 
+		// Coordinates of the A6 page on the A4 sheet based on the quadrant
+		$xy = [
+			'TL' => [148.5, 0],
+			'TR' => [148.5, 105],
+			'BL' => [0, 0],
+			'BR' => [0, 105],
+		];
+
 		for ($s = 1; $s <= $sheets; $s++)
 		{
-			// Front page of the sheet
-			$fpdi->AddPage();
-			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'front', 'TL'), 0, 0);
-			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'front', 'TR'), 148.5, 0);
-			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'front', 'BL'), 0, 105);
-			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'front', 'BR'), 148.5, 105);
-			$this->drawSeparatorLines($fpdi);
+			foreach (['front', 'back'] as $side)
+			{
+				$fpdi->AddPage();
 
-			// Back page of the sheet
-			$fpdi->AddPage();
-			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'back', 'TL'), 0, 0);
-			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'back', 'TR'), 148.5, 0);
-			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'back', 'BL'), 0, 105);
-			$this->importA6Page($fpdi, $this->getPageNumber($totalBookletPages, $s, 'back', 'BR'), 148.5, 105);
-			$this->drawSeparatorLines($fpdi);
+				foreach (array_keys($xy) as $quadrant)
+				{
+					$this->importA6Page(
+						$fpdi,
+						$this->getPageNumber(
+							$totalBookletPages,
+							$s,
+							$side,
+							$quadrant
+						),
+						$xy[$quadrant][0],
+						$xy[$quadrant][1]
+					);
+				}
+
+				if ($sheetSeparator)
+				{
+					$this->drawSheetSeparator($fpdi);
+				}
+
+				if ($pageSeparator)
+				{
+					$this->drawPageSeparator($fpdi);
+				}
+			}
 		}
 
 		$fpdi->Output($outputPdf, 'F');
@@ -99,49 +121,67 @@ class Converter
 	 * @return  void
 	 * @since   1.1.0
 	 */
-	private function drawSeparatorLines(Fpdi $fpdi): void
+	private function drawSheetSeparator(Fpdi $fpdi): void
 	{
 		$fpdi->SetDrawColor(128, 128, 128);
 		$fpdi->SetLineWidth(0.1);
-
-		// Horizontal line
-		$fpdi->Line(0, 105, 297, 105);
-
-		// Vertical line
 		$fpdi->Line(148.5, 0, 148.5, 210);
+	}
+
+	/**
+	 * Draws thin medium gray lines separating the A6 pages on the A4 sheet.
+	 *
+	 * @param   Fpdi  $fpdi  An instance of the FPDI class.
+	 *
+	 * @return  void
+	 * @since   1.1.0
+	 */
+	private function drawPageSeparator(Fpdi $fpdi): void
+	{
+		$fpdi->SetDrawColor(128, 128, 128);
+		$fpdi->SetLineWidth(0.1);
+		$fpdi->Line(0, 105, 297, 105);
 	}
 
 	/**
 	 * Calculates the page number based on the given total number of pages, sheet number, side, and position.
 	 *
-	 * @param   int     $N     The total number of pages.
-	 * @param   int     $s     The sheet number.
-	 * @param   string  $side  The side of the sheet ('front' or 'back').
-	 * @param   string  $pos   The position on the sheet ('TL', 'TR', 'BL', 'BR').
+	 * @param   int     $a6pages  The total number of pages.
+	 * @param   int     $a4Sheet  The sheet number.
+	 * @param   string  $side     The side of the sheet ('front' or 'back').
+	 * @param   string  $pos      The position on the sheet ('TL', 'TR', 'BL', 'BR').
 	 *
 	 * @return  int  The calculated page number.
 	 * @since   1.0.0
 	 */
-	private function getPageNumber(int $N, int $s, string $side, string $pos): int
+	private function getPageNumber(int $a6pages, int $a4Sheet, string $side, string $pos): int
 	{
+		$a5Sheet = match ($pos)
+		{
+			// 1, 3, 5, 7, ...
+			'TL', 'TR' => 2 * ($a4Sheet - 1) + 1,
+			// 2, 4, 5, 8, ...
+			'BL', 'BR' => 2 * $a4Sheet,
+		};
+
 		if ($side === 'front')
 		{
 			return match ($pos)
 			{
-				'TL' => $N - 4 * ($s - 1),
-				'TR' => 4 * $s - 3,
-				'BL' => $N - 4 * ($s - 1) - 2,
-				'BR' => 4 * $s - 1,
+				// Left front page
+				'TL', 'BL' => $a6pages - 2 * ($a5Sheet - 1),
+				// Right front page
+				'TR', 'BR' => 2 * ($a5Sheet - 1) + 1,
 			};
 		}
 		else
 		{
 			return match ($pos)
 			{
-				'TL' => 4 * $s - 2,
-				'TR' => $N - 4 * ($s - 1) - 1,
-				'BL' => 4 * $s,
-				'BR' => $N - 4 * ($s - 1) - 3,
+				// Left back page
+				'TL', 'BL' => 2 * ($a5Sheet - 1) + 2,
+				// Right back page
+				'TR', 'BR' => $a6pages - 2 * $a5Sheet + 1,
 			};
 		}
 	}

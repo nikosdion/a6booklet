@@ -156,4 +156,77 @@ class ConverterTest extends TestCase
 
 		$pdf->Output($path, 'F');
 	}
+
+	/**
+	 * Test that the page numbering follows the booklet requirements:
+	 * 1. Page 1 & 2 are front cover (1 outer, 2 inner)
+	 * 2. Page 3 is the first content page
+	 * 3. Page flipping is along the long side of A4
+	 *
+	 * @return  void
+	 * @since   1.1.0
+	 */
+	public function testPageOrderingFor8Pages(): void
+	{
+		$converter = new Converter();
+		$N = 8;
+		$s = 1;
+
+		// Front side
+		$this->assertEquals(8, $this->callGetPageNumber($converter, $N, $s, 'front', 'TL'), 'Front TL should be 8');
+		$this->assertEquals(1, $this->callGetPageNumber($converter, $N, $s, 'front', 'TR'), 'Front TR should be 1');
+		$this->assertEquals(6, $this->callGetPageNumber($converter, $N, $s, 'front', 'BL'), 'Front BL should be 6');
+		$this->assertEquals(3, $this->callGetPageNumber($converter, $N, $s, 'front', 'BR'), 'Front BR should be 3');
+
+		$this->assertEquals(2, $this->callGetPageNumber($converter, $N, $s, 'back', 'BR'), 'Back BR (behind Front TR=1) should be 2');
+		$this->assertEquals(7, $this->callGetPageNumber($converter, $N, $s, 'back', 'TR'), 'Back TR (behind Front BR=3) should be 4');
+		$this->assertEquals(4, $this->callGetPageNumber($converter, $N, $s, 'back', 'TL'), 'Back TL (behind Front BL=6) should be 5');
+		$this->assertEquals(5, $this->callGetPageNumber($converter, $N, $s, 'back', 'BL'), 'Back BL (behind Front TL=8) should be 7');
+	}
+
+	/**
+	 * Test that the page numbering follows the booklet requirements for 16 pages (2 sheets).
+	 *
+	 * @return  void
+	 * @since   1.1.0
+	 */
+	public function testPageOrderingFor16Pages(): void
+	{
+		$converter = new Converter();
+		$N         = 16;
+
+		// Sheet 1 (Outermost strips)
+		$s = 1;
+		$this->assertEquals(16, $this->callGetPageNumber($converter, $N, $s, 'front', 'TL'));
+		$this->assertEquals(1, $this->callGetPageNumber($converter, $N, $s, 'front', 'TR'));
+		$this->assertEquals(14, $this->callGetPageNumber($converter, $N, $s, 'front', 'BL'));
+		$this->assertEquals(3, $this->callGetPageNumber($converter, $N, $s, 'front', 'BR'));
+
+		$this->assertEquals(2, $this->callGetPageNumber($converter, $N, $s, 'back', 'TL'));
+		$this->assertEquals(15, $this->callGetPageNumber($converter, $N, $s, 'back', 'TR'));
+		$this->assertEquals(4, $this->callGetPageNumber($converter, $N, $s, 'back', 'BL'));
+		$this->assertEquals(13, $this->callGetPageNumber($converter, $N, $s, 'back', 'BR'));
+
+		// Sheet 2 (Innermost strips)
+		$s = 2;
+		$this->assertEquals(12, $this->callGetPageNumber($converter, $N, $s, 'front', 'TL'));
+		$this->assertEquals(5, $this->callGetPageNumber($converter, $N, $s, 'front', 'TR'));
+		$this->assertEquals(10, $this->callGetPageNumber($converter, $N, $s, 'front', 'BL'));
+		$this->assertEquals(7, $this->callGetPageNumber($converter, $N, $s, 'front', 'BR'));
+
+		$this->assertEquals(6, $this->callGetPageNumber($converter, $N, $s, 'back', 'TL'));
+		$this->assertEquals(11, $this->callGetPageNumber($converter, $N, $s, 'back', 'TR'));
+		$this->assertEquals(8, $this->callGetPageNumber($converter, $N, $s, 'back', 'BL'));
+		$this->assertEquals(9, $this->callGetPageNumber($converter, $N, $s, 'back', 'BR'));
+	}
+
+	/**
+	 * Helper method to call the private getPageNumber method.
+	 */
+	private function callGetPageNumber(Converter $converter, int $N, int $s, string $side, string $pos): int
+	{
+		$method = new \ReflectionMethod(Converter::class, 'getPageNumber');
+
+		return $method->invoke($converter, $N, $s, $side, $pos);
+	}
 }
