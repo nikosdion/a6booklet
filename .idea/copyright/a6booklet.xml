@@ -1,0 +1,8 @@
+<component name="CopyrightManager">
+  <copyright>
+    <option name="allowReplaceRegexp" value="Nicholas K. Dionysopoulos" />
+    <option name="keyword" value="Nicholas K. Dionysopoulos" />
+    <option name="notice" value="@package   a6booklet&#10;@copyright Copyright (c)#if(&amp;#36;file.creationYear != &amp;#36;today.year)&amp;#36;file.creationYear-#end&amp;#36;today.year Nicholas K. Dionysopoulos&#10;@license   GNU General Public License version 3, or later" />
+    <option name="myName" value="a6booklet" />
+  </copyright>
+</component>

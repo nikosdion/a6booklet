@@ -1,4 +1,9 @@
 <?php
+/**
+ * @package   a6booklet
+ * @copyright Copyright (c)2026 Nicholas K. Dionysopoulos
+ * @license   GNU General Public License version 3, or later
+ */
 
 namespace Dionysopoulos\A6Booklet\Tests;
 

@@ -1,0 +1,3 @@
+<component name="DependencyValidationManager">
+  <scope name="Copyright" pattern="file[a6booklet]:src//*.php||file[a6booklet]:tests//*.php" />
+</component>
