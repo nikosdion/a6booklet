@@ -1,0 +1,43 @@
+{
+    "name": "nikosdion/a6booklet",
+    "type": "project",
+    "description": "Convert a PDF of A6 pages to a set of A4 pages which can be cut and bound to a booklet",
+    "homepage": "https://github.com/nikosdion/a6booklet",
+    "license": "GPL-3.0+",
+    "authors": [
+        {
+            "name": "Nicholas K. Dionysopoulos",
+            "email": "nicholas_NO_SPAM_PLEASE@dionysopoulos.me",
+            "homepage": "https://www.dionysopoulos.me",
+            "role": "Lead Developer"
+        }
+    ],
+    "keywords": [
+        "printing",
+        "dtp"
+    ],
+    "require": {
+        "php": "^8.3.0",
+        "ext-gd": "*",
+        "setasign/fpdi": "^2.6",
+        "tecnickcom/tcpdf": "^6.10"
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.999"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Dionysopoulos\\A6Booklet\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Dionysopoulos\\A6Booklet\\Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.0"
+    }
+}
